@@ -1,0 +1,53 @@
+services:
+  waf:
+    build:
+      context: .
+      args:
+        PYTHON_VERSION: "3.12"
+    image: miras-waf:latest
+    container_name: miras-waf
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 15s
+    expose:
+      - "8080"
+    ports:
+      - "127.0.0.1:8081:8080"          # yalnızca bu bilgisayardan: eski (Python proxy) yolla karşılaştırma testi
+    env_file: .env                     # WAF_ADMIN_USER, WAF_ADMIN_PASS, WAF_DECIDE_TOKEN
+    environment:
+      WAF_WORKERS: "${WAF_WORKERS:-3}"
+      WAF_TARGET_URL: "${WAF_TARGET_URL:-http://host.docker.internal:5000}"   # yalnızca eski yol için
+      WAF_ACCESS_LOG: "0"
+      FORWARDED_ALLOW_IPS: "*"         # yönetim paneli için gerçek IP (yalnızca iç ağdan erişilir)
+    cpus: 4
+    mem_limit: 2g
+    volumes:
+      - ./data:/app/data
+      - waf_db:/app/db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  gateway:
+    build: ./gateway
+    image: miras-gateway:latest
+    container_name: miras-gateway
+    restart: unless-stopped
+    depends_on:
+      waf:
+        condition: service_healthy
+    ports:
+      - "${WAF_PUBLIC_PORT:-80}:80"
+    environment:
+      WAF_UPSTREAM: "${WAF_UPSTREAM:-host.docker.internal:5000}"
+      WAF_DECIDE_URL: "http://waf:8080"
+      WAF_DECIDE_TOKEN: "${WAF_DECIDE_TOKEN:?WAF_DECIDE_TOKEN .env dosyasında tanımlı olmalı}"
+      WAF_FAIL_OPEN: "${WAF_FAIL_OPEN:-0}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+
+volumes:
+  waf_db:

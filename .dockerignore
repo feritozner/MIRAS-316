@@ -1,0 +1,15 @@
+.env
+.git/
+.idea/
+.vscode/
+.venv/
+venv/
+**/__pycache__/
+**/*.pyc
+data/
+gateway/
+*.md
+*.zip
+notes.txt
+# yalnızca PAYLOAD_MODEL_MODE=train için gerekli; imaja girmesin
+app/topluluk_train.joblib

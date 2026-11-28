@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>MIRAS[316] | Güvenlik Operasyon Merkezi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/__waf__/assets/styles.css">
+</head>
+<body class="sb-collapsed">
+  <div class="sb-hover-zone" id="sbHoverZone" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-row">
+      <a class="brand" href="#" aria-label="MIRAS">
+        <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 34 8v10c0 9-5.7 15-14 19C11.7 33 6 27 6 18V8z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m13 20 4.5 4.5L27 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="sb-hide"><strong>MIRAS</strong><small>SECURITY PLATFORM</small></span>
+      </a>
+      <button type="button" class="sb-pin-btn sb-hide" id="sbPinBtn" title="Menüyü sabitle / otomatik gizle">«</button>
+    </div>
+    <div class="workspace sb-hide"><span class="workspace-dot"></span><span><b>Production SOC</b><small data-i18n="sb.env">Birincil ortam</small></span><span class="chevron">⌄</span></div>
+    <div class="nav-label sb-hide" data-i18n="sb.workspace">ÇALIŞMA ALANI</div>
+    <nav class="side-nav">
+      <button class="nav-item active" data-t="dash"><span class="nav-icon">◫</span> <span class="nav-text sb-hide" data-i18n="nav.dash">Genel Bakış</span> <span class="nav-count sb-hide" id="navCount">0</span></button>
+      <button class="nav-item" data-t="events"><span class="nav-icon">≋</span> <span class="nav-text sb-hide" data-i18n="nav.events">Tüm İstekler</span></button>
+      <button class="nav-item" data-t="pins"><span class="nav-icon">★</span> <span class="nav-text sb-hide" data-i18n="nav.pins">İnceleme Listesi</span> <span class="nav-count sb-hide" id="pinCount">0</span></button>
+      <button class="nav-item" data-t="conf"><span class="nav-icon">⚙</span> <span class="nav-text sb-hide" data-i18n="nav.conf">WAF Yapılandırması</span></button>
+    </nav>
+    <div class="nav-label sb-hide" data-i18n="sb.operations">OPERASYONLAR</div>
+    <button class="nav-item" data-t="threats"><span class="nav-icon">⌁</span> <span class="nav-text sb-hide" data-i18n="nav.threats">Tehdit İzleme</span> <span class="live-pill sb-hide">LIVE</span></button>
+    <button class="nav-item" data-t="audit"><span class="nav-icon">▤</span> <span class="nav-text sb-hide" data-i18n="nav.audit">Denetim Kayıtları</span> <span class="nav-count sb-hide" id="auditNavCount">0</span></button>
+    <div class="sidebar-bottom">
+      <div class="sensor-card sb-hide">
+        <div class="sensor-top"><span class="sensor-indicator"></span> <span data-i18n="sb.sensor">Sensör durumu</span> <b id="sensorState">Aktif</b></div>
+        <div class="sensor-line"><span>WAF Engine</span><span data-i18n="sb.running">● Çalışıyor</span></div>
+        <div class="sensor-line"><span>Event pipeline</span><span data-i18n="sb.connected">● Bağlı</span></div>
+        <div class="sensor-foot"><span data-i18n="sb.lastCheck">Son kontrol</span> <span id="lastCheck">—</span></div>
+      </div>
+      <button id="logoutBtn" title="Çıkış yap">⏻</button>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="sb-toggle-btn" id="sbToggleBtn" title="Menüyü aç/kapat">☰</button>
+        <div class="mobile-brand"><span class="brand-mark small">⬡</span><b>MIRAS</b></div>
+        <div class="breadcrumbs"><span data-i18n="top.workspace">Çalışma Alanı</span><span class="crumb-sep">/</span><b id="pageCrumb">Genel Bakış</b></div>
+      </div>
+      <div class="topbar-actions">
+        <span class="system-status"><i></i> <span id="systemStatus">Sistem operasyonel</span></span>
+        <span class="top-divider"></span>
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="tr">TR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <div class="top-avatar">SA</div>
+      </div>
+    </header>
+
+    <main>
+      <section id="dash" class="page-section">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> SECURITY OVERVIEW <span id="currentDate"></span></div>
+            <h1 data-i18n="dash.title">Güvenlik Genel Bakışı</h1>
+            <p class="subtitle" data-i18n="dash.sub">WAF trafiği, tehdit sinyalleri ve koruma durumunu tek noktadan izleyin.</p>
+          </div>
+          <div class="heading-actions">
+            <span class="refresh-state"><span class="pulse"></span> <span data-i18n="common.live">Canlı güncelleme</span></span>
+            <button class="button secondary" id="refreshBtn">↻ <span data-i18n="common.refresh">Yenile</span></button>
+          </div>
+        </div>
+        <div class="notice-bar"><span class="notice-icon">i</span><span data-i18n="dash.notice">Gösterilen metrikler bağlı WAF API'sinden alınır. Olaylar yaklaşık 3 saniyede bir yenilenir.</span><span class="notice-time" id="updatedAt">Bekleniyor…</span></div>
+        <div class="section-caption"><span data-i18n="dash.telemetryCaption">TELEMETRİ ÖZETİ</span><span class="muted" data-i18n="dash.telemetrySub">Son API yanıtına göre</span></div>
+        <div class="metrics-grid" id="stats">
+          <div class="metric-card skeleton"></div><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div>
+        </div>
+        <div class="content-grid">
+          <section class="panel events-panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-kicker">REAL-TIME TELEMETRY</div>
+                <h2 data-i18n="dash.tableTitle">Şüpheli ve engellenen istekler</h2>
+                <p data-i18n="dash.tableSub">Yalnızca saldırı sinyali içeren istekler. Detay için satıra tıklayın.</p>
+              </div>
+              <div class="panel-tools">
+                <span class="event-counter" id="eventCounter">0 olay</span>
+                <button class="button secondary small" id="clearBtn" data-i18n="dash.clearBtn">Kayıtları temizle</button>
+              </div>
+            </div>
+            <div class="table-toolbar">
+              <div class="search-wrap"><span>⌕</span><input id="eventSearch" type="search" data-i18n-placeholder="common.searchPh" placeholder="IP, path veya etiket ara…"></div>
+              <div class="table-legend"><span><i class="legend-dot critical"></i> <span data-i18n="status.blocked">Engellendi</span></span><span><i class="legend-dot warning"></i> <span data-i18n="status.detected">Şüpheli</span></span></div>
+            </div>
+            <div class="table-scroll"><table><thead><tr><th data-i18n="th.time">ZAMAN</th><th data-i18n="th.client">İSTEMCİ</th><th data-i18n="th.request">HTTP İSTEĞİ</th><th data-i18n="th.decision">KARAR</th><th data-i18n="th.scan">TARAMA</th><th data-i18n="th.labels">TESPİT ETİKETLERİ</th><th></th></tr></thead><tbody id="evs"><tr><td colspan="7" class="empty-state">Olaylar yükleniyor…</td></tr></tbody></table></div>
+            <div class="pager" id="pg-evs"></div>
+            <div class="panel-footer"><span id="tableStatus">API bağlantısı bekleniyor</span><button class="text-link" id="viewAll"><span data-i18n="dash.viewAll">Tüm saldırıları gör</span> <span>→</span></button></div>
+          </section>
+          <aside class="right-column">
+            <section class="panel side-panel">
+              <div class="panel-header compact"><div><div class="panel-kicker">DETECTION INTELLIGENCE</div><h2 data-i18n="dash.distTitle">Etiket dağılımı</h2></div><span class="panel-symbol">⌘</span></div>
+              <div id="labelDistribution" class="label-distribution"><div class="empty-muted">Veri bekleniyor…</div></div>
+              <div class="side-panel-foot" data-i18n="dash.distFoot">Tespit edilen kategoriler</div>
+            </section>
+            <section class="panel side-panel posture-panel">
+              <div class="panel-header compact"><div><div class="panel-kicker">PROTECTION POSTURE</div><h2 data-i18n="dash.postureTitle">Koruma durumu</h2></div><span class="panel-symbol shield">♢</span></div>
+              <div class="posture-status"><span class="posture-icon">✓</span><div><b id="postureTitle">Durum kontrol ediliyor</b><small id="postureText">WAF yapılandırması yükleniyor</small></div></div>
+              <div class="posture-row"><span data-i18n="dash.modeLabel">Çalışma modu</span><b id="postureMode">—</b></div>
+              <div class="posture-row"><span data-i18n="dash.confLabel">Güven eşiği</span><b id="postureConfidence">—</b></div>
+              <button class="text-link" data-t="conf"><span data-i18n="dash.confLink">WAF ayarlarını görüntüle</span> <span>→</span></button>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="events" class="page-section hide">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> EVENT MANAGEMENT</div><h1 data-i18n="events.title">Tüm İstekler</h1><p class="subtitle" data-i18n="events.sub">WAF'tan geçen tüm istekleri arayın ve inceleyin.</p></div>
+          <button class="button secondary" id="eventsRefreshBtn">↻ <span data-i18n="common.refresh">Yenile</span></button>
+        </div>
+        <div class="filter-bar">
+          <label><span data-i18n="filter.from">Başlangıç</span><input type="datetime-local" id="fFrom"></label>
+          <label><span data-i18n="filter.to">Bitiş</span><input type="datetime-local" id="fTo"></label>
+          <label><span>IP</span><input type="text" id="fIp" data-i18n-placeholder="filter.ipPh" placeholder="örn. 10.0."></label>
+          <label><span data-i18n="filter.decision">Karar</span><select id="fAction"><option value="" data-i18n="filter.all">Tümü</option><option value="flagged" data-i18n="filter.flagged">Şüpheli + Engellendi</option><option value="blocked" data-i18n="status.blocked">Engellendi</option><option value="detected" data-i18n="status.detected">Şüpheli</option><option value="allowed" data-i18n="status.allowed">İzin verildi</option></select></label>
+          <label><span data-i18n="filter.label">Saldırı etiketi</span><select id="fLabel"><option value="" data-i18n="filter.all">Tümü</option></select></label>
+          <button type="button" class="button secondary small" id="fReset" data-i18n="filter.reset">Temizle</button>
+        </div>
+        <section class="panel events-panel standalone">
+          <div class="table-toolbar"><div class="search-wrap"><span>⌕</span><input id="eventSearch2" type="search" data-i18n-placeholder="common.searchPh" placeholder="IP, path veya etiket ara…"></div><span class="event-counter" id="eventCounter2">0 olay</span></div>
+          <div class="table-scroll"><table><thead><tr><th data-i18n="th.time">ZAMAN</th><th data-i18n="th.client">İSTEMCİ</th><th data-i18n="th.request">HTTP İSTEĞİ</th><th data-i18n="th.decision">KARAR</th><th data-i18n="th.scan">TARAMA</th><th data-i18n="th.labels">TESPİT ETİKETLERİ</th><th></th></tr></thead><tbody id="evs2"><tr><td colspan="7" class="empty-state">Olaylar yükleniyor…</td></tr></tbody></table></div>
+          <div class="panel-footer"><span id="tableStatus2">—</span><span data-i18n="events.clickHint">Bir satıra tıklayarak detayları açın</span></div>
+        </section>
+        <div class="pager" id="pg-evs2"></div>
+      </section>
+
+      <section id="threats" class="page-section hide">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> THREAT INTELLIGENCE</div><h1 data-i18n="threats.title">Tehdit İzleme &amp; IP Ban</h1><p class="subtitle" data-i18n="threats.sub">Saldırı yapan tüm kaynakları canlı ağ grafiği üzerinde izleyin, bir IP düğümüne tıklayarak saldırı detaylarını inceleyin ve banlayın.</p></div>
+          <div class="heading-actions">
+            <select class="form-control" id="thWindow" style="width:auto">
+              <option value="15" data-i18n="threats.w15">Son 15 dakika</option>
+              <option value="60" selected data-i18n="threats.w60">Son 1 saat</option>
+              <option value="1440" data-i18n="threats.w1440">Son 24 saat</option>
+              <option value="0" data-i18n="threats.w0">Tümü</option>
+            </select>
+            <button class="button secondary" id="thRefreshBtn" type="button">↻ <span data-i18n="common.refresh">Yenile</span></button>
+            <span class="refresh-state"><span class="pulse"></span> <span data-i18n="common.live">Canlı güncelleme</span></span>
+          </div>
+        </div>
+        <div class="tm-kpis" id="thKpis"></div>
+        <div class="tm-bans-bar panel" id="tmBansBar">
+          <div class="tm-bans-head compact">
+            <div class="tm-bans-summary">
+              <span class="panel-kicker">IP BAN MANAGEMENT</span>
+              <div class="tm-bans-summary-line">
+                <span><b data-i18n="threats.activeBansLabel">Aktif Banlı IP:</b> <strong id="tmBanCount" class="purple-num">0</strong></span>
+                <button type="button" class="text-link" id="tmViewAllBans"><span data-i18n="threats.viewAllAudit">Tümünü gör (Denetim Kayıtları)</span> <span>→</span></button>
+              </div>
+            </div>
+            <form class="tm-quick-ban" id="tmQuickBanForm">
+              <input type="text" class="form-control" id="tmQuickIp" data-i18n-placeholder="threats.quickIpPh" placeholder="IP adresi (örn. 10.0.0.5)" required>
+              <input type="number" class="form-control" id="tmQuickMin" min="0" max="525600" value="15" placeholder="Dk">
+              <span class="tm-min-hint" data-i18n="threats.minHint">dk (0=kalıcı)</span>
+              <button type="submit" class="button primary small" data-i18n="threats.quickBanBtn">⊘ IP Banla</button>
+            </form>
+          </div>
+        </div>
+        <div class="tm-workspace">
+          <section class="panel tm-panel">
+            <div class="tm-toolbar">
+              <div class="search-wrap"><span>⌕</span><input id="tmSearch" type="search" data-i18n-placeholder="threats.searchPh" placeholder="Grafikte IP veya saldırı etiketi filtrele…"></div>
+              <div class="tm-zoom-tools">
+                <span class="tm-node-counter" id="tmNodeCounter">0 kaynak</span>
+                <button type="button" class="button secondary small" id="tmZoomIn" title="+">+</button>
+                <button type="button" class="button secondary small" id="tmZoomOut" title="-">−</button>
+                <button type="button" class="button secondary small" id="tmZoomReset" data-i18n="threats.resetView">Sıfırla</button>
+              </div>
+            </div>
+            <div class="tm-viewport" id="tmViewport">
+              <div class="tm-canvas" id="tmStage">
+                <svg class="tm-links" id="tmLinks" aria-hidden="true"></svg>
+                <div class="tm-nodes" id="tmNodes"></div>
+                <div class="tm-center-node" id="tmCenterNode">
+                  <div class="tm-cap">MIRAS WAF<small data-i18n="threats.gateway">Güvenlik ağ geçidi</small></div>
+                  <div class="tm-hub-wrap">
+                    <span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="tm-orbit"></span>
+                    <div class="tm-hub" id="tmHub"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 34 8v10c0 9-5.7 15-14 19C11.7 33 6 27 6 18V8z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m13 20 4.5 4.5L27 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                  </div>
+                  <div class="tm-app" id="tmApp"><span class="ic">▣</span><div><b data-i18n="threats.protectedApp">Korunan uygulama</b><small id="tmTarget">—</small></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <span class="tm-legend">
+                <i class="d purple"></i> <span data-i18n="threats.legBanned">Banlı IP</span>
+                <i class="d red"></i> <span data-i18n="threats.legBlocked">Engellenen kaynak</span>
+                <i class="d amber"></i> <span data-i18n="threats.legDetected">Şüpheli kaynak</span>
+                <i class="d cyan"></i> <span data-i18n="threats.legForwarded">Uygulamaya iletilen trafik</span>
+              </span>
+              <span data-i18n="threats.graphHint">Düğüme tıklayın · Sürükleyerek gezin · Tekerlek ile yakınlaştırın</span>
+            </div>
+          </section>
+          <aside class="panel tm-inspector" id="tmInspector"></aside>
+        </div>
+      </section>
+
+      <section id="audit" class="page-section hide">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> AUDIT &amp; IP REPUTATION</div>
+            <h1 data-i18n="audit.title">Denetim Kayıtları</h1>
+            <p class="subtitle" data-i18n="audit.sub">Aktif banlı IP'leri, saldırı yapan fakat banlı olmayan IP'leri ve banı kalkmış IP geçmişini tek ekrandan filtreleyin ve yönetin.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button secondary" id="auditRefreshBtn" type="button">↻ <span data-i18n="common.refresh">Yenile</span></button>
+          </div>
+        </div>
+        <div class="tm-kpis audit-kpis" id="auditKpis"></div>
+        <div class="filter-bar audit-filter-bar">
+          <label><span data-i18n="audit.statusFilter">IP Durumu</span>
+            <select id="auStatus">
+              <option value="" data-i18n="filter.all">Tümü</option>
+              <option value="banned" data-i18n="audit.stBanned">Aktif Banlı IP'ler</option>
+              <option value="unbanned_attacker" data-i18n="audit.stAttacker">Saldırı Yapan (Banlı Olmayan)</option>
+              <option value="former_banned" data-i18n="audit.stFormer">Banı Kalkan IP'ler</option>
+            </select>
+          </label>
+          <label><span data-i18n="filter.label">Saldırı etiketi</span>
+            <select id="auLabel"><option value="" data-i18n="filter.all">Tümü</option></select>
+          </label>
+          <label><span data-i18n="audit.searchLabel">IP veya Neden Ara</span>
+            <input type="search" id="auSearch" data-i18n-placeholder="audit.searchPh" placeholder="örn. 192.0.2. veya sqli…">
+          </label>
+          <button type="button" class="button secondary small" id="auReset" data-i18n="filter.reset">Temizle</button>
+        </div>
+        <section class="panel events-panel standalone">
+          <div class="table-toolbar">
+            <div class="audit-tabs" id="auditTabs">
+              <button type="button" class="au-tab active" data-au-tab="" data-i18n="filter.all">Tümü</button>
+              <button type="button" class="au-tab" data-au-tab="banned" data-i18n="audit.stBanned">Aktif Banlı</button>
+              <button type="button" class="au-tab" data-au-tab="unbanned_attacker" data-i18n="audit.stAttacker">Saldırı Yapan (Bansız)</button>
+              <button type="button" class="au-tab" data-au-tab="former_banned" data-i18n="audit.stFormer">Banı Kalkan</button>
+            </div>
+            <span class="event-counter" id="auditCounter">0 IP</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="audit.colIp">IP ADRESİ</th>
+                  <th data-i18n="audit.colStatus">DURUM</th>
+                  <th data-i18n="audit.colAttacks">SALDIRI ÖZETİ</th>
+                  <th data-i18n="audit.colLabels">TESPİT ETİKETLERİ</th>
+                  <th data-i18n="audit.colBanInfo">BAN BİLGİSİ / GEÇMİŞİ</th>
+                  <th data-i18n="audit.colLastSeen">SON GÖRÜLME</th>
+                  <th data-i18n="audit.colActions">İŞLEM</th>
+                </tr>
+              </thead>
+              <tbody id="auditBody"><tr><td colspan="7" class="empty-state">Yükleniyor…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="pins" class="page-section hide">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> INVESTIGATION</div><h1 data-i18n="pins.title">İnceleme Listesi</h1><p class="subtitle" data-i18n="pins.sub">İşaretlediğiniz istekler burada saklanır. Ayrıntıları açmak için satıra tıklayın.</p></div></div>
+        <section class="panel events-panel standalone">
+          <div class="table-toolbar"><span class="event-counter" id="eventCounter3">0 olay</span></div>
+          <table><thead><tr><th data-i18n="th.time">ZAMAN</th><th data-i18n="th.client">İSTEMCİ</th><th data-i18n="th.request">HTTP İSTEĞİ</th><th data-i18n="th.decision">KARAR</th><th data-i18n="th.scan">TARAMA</th><th data-i18n="th.labels">TESPİT ETİKETLERİ</th><th></th></tr></thead><tbody id="evs3"></tbody></table>
+          <div class="pager" id="pg-evs3"></div>
+        </section>
+      </section>
+
+      <section id="conf" class="page-section hide">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> POLICY &amp; CONFIGURATION</div><h1 data-i18n="conf.title">WAF Yapılandırması</h1><p class="subtitle" data-i18n="conf.sub">Korunan uygulamayı, inceleme kapsamını ve engelleme politikalarını yönetin.</p></div><span id="modeBadge" class="status-badge">Yapılandırma yükleniyor</span></div>
+        <div class="config-layout">
+          <div class="config-main"><form id="form" novalidate></form></div>
+          <aside class="config-aside">
+            <section class="panel config-info"><div class="info-icon">⚑</div><h3 data-i18n="conf.guideTitle">Yapılandırma rehberi</h3><p data-i18n="conf.guideText">Üretim ortamında engelleme moduna geçmeden önce izleme modunda yeterli süre gözlem yapın.</p><ul><li data-i18n="conf.guide1">Önce tespit kurallarını doğrulayın.</li><li data-i18n="conf.guide2">Gürültülü etiketleri kontrollü biçimde değerlendirin.</li><li data-i18n="conf.guide3">Loglarda hassas header'ları maskeleyin.</li></ul></section>
+            <section class="panel config-info"><div class="panel-kicker">CHANGE MANAGEMENT</div><h3 data-i18n="conf.noteTitle">Canlıya alma notu</h3><p data-i18n="conf.noteText">Kaydedilen ayarlar sunucu tarafından doğrulanır ve bir sonraki istekten itibaren uygulanır. Değişiklik sonrası olay akışını ve uygulama sağlığını kontrol edin.</p></section>
+          </aside>
+        </div>
+      </section>
+      <footer class="app-footer"><span data-i18n="footer.copy">© 2026 MIRAS</span><span><i></i> WAF telemetry console <span class="footer-version">UI v2.1</span></span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/__waf__/assets/app.js" defer></script>
+</body>
+</html>
