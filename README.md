@@ -13,7 +13,7 @@
 
 ## 📌 Proje Hakkında
 
-**MIRAS (Makine Öğrenmesi İle Risk ve Anomali Sistemi)**, web uygulamalarını ve API'leri siber saldırılara karşı gerçek zamanlı korumak için geliştirilmiş hibrit bir **Web Uygulama Güvenlik Duvarı (WAF)** ve **Güvenlik Operasyon Merkezi (SOC)** platformudur.
+**MIRAS (Makine Öğrenmesi İle Risk ve Anomali Sistemi)**, web uygulamalarını ve API'leri siber saldırılara karşı gerçek zamanlı korumak için geliştirilmiş bir **Web Uygulama Güvenlik Duvarı (WAF)** platformudur.
 
 Klasik WAF sistemleri yalnızca sabit imza ve regex kurallarına güvendiği için karmaşık kodlama (encoding), yorum satırı dolgusu (comment stuffing) veya çoklu saldırı (polyglot) teknikleriyle atlatılabilir. **MIRAS**, gelen HTTP ve WebSocket trafiğini önce çok katmanlı bir kod çözücüden geçirir, yapısal/istatistiksel özelliklerini çıkarır ve **üç farklı makine öğrenmesi modelinden oluşan bir topluluk (Ensemble ML)** ile **deterministik kural motorunu** birleştirerek karar verir.
 
@@ -21,7 +21,7 @@ Klasik WAF sistemleri yalnızca sabit imza ve regex kurallarına güvendiği iç
 
 ## 🖼️ Ekran Görüntüleri
 
-### 1. Güvenli Giriş & Güvenlik Genel Bakışı (SOC Dashboard)
+### 1. Güvenli Giriş & Güvenlik Genel Bakışı (WAF Dashboard)
 | Güvenli Giriş Ekranı | Güvenlik Genel Bakışı & Canlı Telemetri |
 | :---: | :---: |
 | ![Güvenli Giriş Ekranı](assets/login_page.png) | ![Güvenlik Genel Bakışı](assets/dashboard.png) |
@@ -96,7 +96,7 @@ MIRAS bir isteği **4 aşamada** işler:
 - **Denetim Kayıtları (Audit Logs):**
   - Aktif banlı IP'leri, saldırı yapan fakat henüz banlanmamış IP'leri ve ban süresi dolmuş / banı kaldırılmış IP geçmişini tek ekrandan filtreleme ve yönetme imkanı sunar.
 - **DoS ve Model Bütçesi Koruması:** IP başına istek hızı, IP başına model bütçesi ve global model bütçesi (`Token Bucket`) ile aşırı büyük gövde (`413`) koruması içerir.
-- **Çift Dilli (TR / EN) SOC Paneli:** Tek tıkla Türkçe ve İngilizce arasında geçiş yapılabilen, fareyi sol kenara götürünce otomatik açılan daraltılabilir menülü modern arayüz.
+- **Çift Dilli (TR / EN) WAF Paneli:** Tek tıkla Türkçe ve İngilizce arasında geçiş yapılabilen, fareyi sol kenara götürünce otomatik açılan daraltılabilir menülü modern arayüz.
 
 ---
 
@@ -139,7 +139,7 @@ docker compose logs -f
 ### 3. Kullanım ve Erişim Adresleri
 
 - **Korunan Uygulama Trafiği (WAF Üzerinden):** `http://localhost/` (veya `ws://localhost/...`)
-- **MIRAS SOC Yönetim Paneli:** `http://localhost/__waf__/`
+- **MIRAS WAF Yönetim Paneli:** `http://localhost/__waf__/`
   - `.env` dosyasındaki `WAF_ADMIN_USER` ve `WAF_ADMIN_PASS` bilgilerinizle giriş yapın.
   - **WAF Yapılandırması** sekmesinden çalışma modunu (*İzleme* / *Engelleme*), güven eşiğini, WebSocket inceleme ayarlarını ve **Otomatik IP Ban** süresini anlık olarak değiştirebilirsiniz.
 
@@ -217,7 +217,7 @@ docker compose up -d --build gateway
 
 Telif Hakkı © 2026-2027 **Ferit Özner** ve **Efe Topçu**.
 
-MIRAS yazılımının kaynak kodları (`app/`, `gateway/`, `Model/*.py`), SOC yönetim arayüzü (`app/static/`), yazarlar tarafından geliştirilen sentetik veri üreteçleri (`Model/CSV/Sentetik/`) ve eğitilmiş model ağırlıkları (`*.joblib`), [**PolyForm Noncommercial License 1.0.0**](LICENSE) (`PolyForm-Noncommercial-1.0.0`) kapsamında lisanslanmıştır:
+MIRAS yazılımının kaynak kodları (`app/`, `gateway/`, `Model/*.py`), WAF yönetim arayüzü (`app/static/`), yazarlar tarafından geliştirilen sentetik veri üreteçleri (`Model/CSV/Sentetik/`) ve eğitilmiş model ağırlıkları (`*.joblib`), [**PolyForm Noncommercial License 1.0.0**](LICENSE) (`PolyForm-Noncommercial-1.0.0`) kapsamında lisanslanmıştır:
 
 - **İzin Verilen Kullanımlar:** Kişisel kullanım, akademik çalışma, eğitim, bilimsel araştırma, kâr amacı gütmeyen kuruluşlar ve kamu yararına test/deney amaçlı ticari olmayan kullanımlar serbesttir.
 - **Kısıtlamalar:** Yazılımın satılması, ticari bir ürün veya ücretli hizmet (SaaS / Managed WAF vb.) olarak sunulması ya da ticari işletme faaliyetlerinde kullanılması **yasaktır**. Ticari kullanım izinleri için telif hakkı sahipleriyle iletişime geçilmelidir.

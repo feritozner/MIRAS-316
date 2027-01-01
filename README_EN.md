@@ -14,7 +14,7 @@
 
 ## 📌 About the Project
 
-**MIRAS (Makine Öğrenmesi İle Risk ve Anomali Sistemi — Machine Learning-Based Risk and Anomaly System)** is a real-time, hybrid **Web Application Firewall (WAF)** and **Security Operations Center (SOC)** platform designed to protect web applications and APIs against modern cyber attacks.
+**MIRAS (Makine Öğrenmesi İle Risk ve Anomali Sistemi — Machine Learning-Based Risk and Anomaly System)** is a real-time, **Web Application Firewall (WAF)** platform designed to protect web applications and APIs against modern cyber attacks.
 
 Traditional WAFs rely solely on static signatures and regular expressions, making them vulnerable to multi-layer encoding, comment stuffing, and polyglot payloads. **MIRAS** decodes incoming HTTP and WebSocket traffic through a multi-layer deobfuscation pipeline, extracts structural and statistical features, and combines a **three-model Machine Learning Ensemble** with a **deterministic rule engine** to detect and block attacks in real time.
 
@@ -22,7 +22,7 @@ Traditional WAFs rely solely on static signatures and regular expressions, makin
 
 ## 🖼️ Screenshots
 
-### 1. Secure Sign-In & Security Overview (SOC Dashboard)
+### 1. Secure Sign-In & Security Overview
 | Secure Sign-In Screen | Security Overview & Live Telemetry |
 | :---: | :---: |
 | ![Secure Sign-In Screen](assets/login_page.png) | ![Security Overview](assets/dashboard.png) |
@@ -97,7 +97,7 @@ MIRAS processes every request in **4 stages**:
 - **Audit Logs & IP Reputation History:**
   - Filter and manage actively banned IPs, unbanned attacking IPs, and previously unbanned / expired IP history in one unified view.
 - **DoS & Model Budget Protection:** Per-IP request rate limiting, per-IP model budget, global model budget (`Token Bucket`), and oversize body rejection (`413`).
-- **Bilingual (TR / EN) SOC Console:** Instant Turkish ↔ English switching and an auto-expanding left sidebar that slides open on mouse hover.
+- **Bilingual (TR / EN) WAF Console:** Instant Turkish ↔ English switching and an auto-expanding left sidebar that slides open on mouse hover.
 
 ---
 
@@ -140,7 +140,7 @@ docker compose logs -f
 ### 3. Accessing the WAF & Admin Console
 
 - **Protected Application Traffic (via WAF):** `http://localhost/` (or `ws://localhost/...`)
-- **MIRAS SOC Admin Console:** `http://localhost/__waf__/`
+- **MIRAS WAF Admin Console:** `http://localhost/__waf__/`
   - Sign in with `WAF_ADMIN_USER` and `WAF_ADMIN_PASS`.
   - Use the **WAF Configuration** tab to switch between *Monitor* and *Block* modes, adjust confidence thresholds, configure WebSocket frame inspection, and enable **Automatic IP Banning**.
 
@@ -214,45 +214,11 @@ docker compose up -d --build gateway
 
 ---
 
-## 📁 Project Structure
-
-```text
-Proxy/
-├── app/
-│   ├── main.py              # FastAPI application, /_waf/decide endpoint, and inspection pipeline
-│   ├── admin.py             # Admin console auth, events, threats, bans, and audit APIs
-│   ├── config.py            # Dynamic WAF configuration model & persistence (data/config.json)
-│   ├── parser.py            # Universal HTTP (JSON/XML/Form/Multipart) & WebSocket frame parser
-│   ├── payload_features.py  # 5-layer decoder and 80+ structural/statistical feature extractor
-│   ├── model.py             # RF + ExtraTrees + GradBoost ensemble & multi-attack voting
-│   ├── rules.py             # Deterministic rule checks (SSRF, LDAPi, Prototype Pollution, CRLF)
-│   ├── engine.py            # Combines ML + rule findings and locates payload highlight spans
-│   ├── batcher.py           # Async micro-batcher and 50,000-entry LRU prediction cache
-│   ├── logstore.py          # SQLite WAL event/ban store and in-memory ban/valid cache
-│   ├── ratelimit.py         # Token Bucket rate limiter
-│   ├── proxy.py             # Client IP extraction and direct Python proxy helpers
-│   ├── labels.py            # Attack category constants
-│   └── static/              # Bilingual (TR/EN) SOC admin console (HTML, CSS, JS)
-├── gateway/
-│   ├── Dockerfile           # OpenResty (Nginx + Lua) gateway image
-│   ├── nginx.conf.template  # Nginx reverse proxy & WebSocket routing template
-│   ├── waf.lua              # Lua access handler querying /_waf/decide for HTTP requests
-│   └── ws.lua               # Bidirectional Lua WebSocket bridge inspecting live frames
-├── assets/                  # SOC admin console screenshots
-├── data/                    # Persisted WAF settings (config.json) and SQLite database
-├── Dockerfile               # MIRAS WAF (Python / FastAPI) container definition
-├── docker-compose.yml       # Multi-container orchestration (waf + gateway)
-├── requirements.txt         # Python dependencies
-└── run.py                   # Uvicorn server entrypoint
-```
-
----
-
 ## 📄 License & Third-Party Notices
 
 Copyright © 2026-2027 **Ferit Özner** and **Efe Topçu**.
 
-The original source code (`app/`, `gateway/`, `Model/*.py`), SOC web console (`app/static/`), author-created synthetic data generators and synthetic datasets (`Model/CSV/Sentetik/`), and trained model artifacts (`*.joblib`) of MIRAS are licensed under the [**PolyForm Noncommercial License 1.0.0**](LICENSE) (`PolyForm-Noncommercial-1.0.0`):
+The original source code (`app/`, `gateway/`, `Model/*.py`), WAF web console (`app/static/`), author-created synthetic data generators and synthetic datasets (`Model/CSV/Sentetik/`), and trained model artifacts (`*.joblib`) of MIRAS are licensed under the [**PolyForm Noncommercial License 1.0.0**](LICENSE) (`PolyForm-Noncommercial-1.0.0`):
 
 - **Permitted Uses:** Free to use, study, modify, and redistribute for noncommercial purposes—including personal study, academic research, education, charitable organizations, and public-interest testing.
 - **Restrictions:** Selling the software, offering it as a commercial product or hosted/managed service (SaaS / Managed WAF), or using it in commercial business operations is **strictly prohibited** without a separate commercial license from the copyright holders.
