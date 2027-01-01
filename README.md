@@ -21,22 +21,25 @@ Klasik WAF sistemleri yalnızca sabit imza ve regex kurallarına güvendiği iç
 
 ## 🖼️ Ekran Görüntüleri
 
-> Aşağıdaki alanlara proje ekran görüntülerinizi (`docs/screenshots/` klasörüne ekleyerek) yerleştirebilirsiniz.
-
-### 1. Güvenli Giriş & Genel Bakış (SOC Dashboard)
-| Güvenli Giriş Ekranı | Güvenlik Genel Bakışı (Dashboard) |
+### 1. Güvenli Giriş & Güvenlik Genel Bakışı (SOC Dashboard)
+| Güvenli Giriş Ekranı | Güvenlik Genel Bakışı & Canlı Telemetri |
 | :---: | :---: |
-| ![Giriş Ekranı](docs/screenshots/login.png) | ![Genel Bakış](docs/screenshots/dashboard.png) |
+| ![Güvenli Giriş Ekranı](assets/login_page.png) | ![Güvenlik Genel Bakışı](assets/dashboard.png) |
 
-### 2. Canlı Tehdit İzleme Grafiği & IP İnceleme / Ban Paneli
-| İnteraktif Tehdit Grafiği (Threat Graph) | IP Saldırı Detayı ve Banlama Paneli |
-| :---: | :---: |
-| ![Tehdit Grafiği](docs/screenshots/threat-graph.png) | ![IP Detay ve Ban](docs/screenshots/ip-inspector.png) |
-
-### 3. İstek Analizi, Denetim Kayıtları & WAF Yapılandırması
-| Payload Vurgulamalı İstek Detayı | Denetim Kayıtları (IP Ban Geçmişi) | WAF Yapılandırması |
+### 2. İstek Analizi, Tüm İstekler & İnceleme Listesi
+| Payload Vurgulamalı Olay Analizi | Tüm İstekler & Çoklu Saldırı Tespiti | İnceleme Listesi (İşaretlenen Olaylar) |
 | :---: | :---: | :---: |
-| ![İstek Detayı](docs/screenshots/request-detail.png) | ![Denetim Kayıtları](docs/screenshots/audit-logs.png) | ![WAF Yapılandırması](docs/screenshots/configuration.png) |
+| ![Payload Vurgulamalı Olay Analizi](assets/dashboard2.png) | ![Tüm İstekler](assets/all_request_panel.png) | ![İnceleme Listesi](assets/analyze_panel.png) |
+
+### 3. Canlı Tehdit İzleme Grafiği & Denetim Kayıtları (IP Ban Yönetimi)
+| İnteraktif Tehdit Grafiği & IP İnceleme / Ban Paneli | Denetim Kayıtları & IP İtibar Geçmişi |
+| :---: | :---: |
+| ![Tehdit İzleme ve IP Ban](assets/Thread_inspect.png) | ![Denetim Kayıtları](assets/audit_logs.png) |
+
+### 4. WAF Yapılandırması & Politika Yönetimi
+| Genel Politika & Korunan Uygulama | İnceleme Kapsamı & Engelleme Etiketleri | Header Politikaları, DoS & Otomatik IP Ban |
+| :---: | :---: | :---: |
+| ![WAF Yapılandırması 1](assets/settings_1.png) | ![WAF Yapılandırması 2](assets/settings_2.png) | ![WAF Yapılandırması 3](assets/settings_3.png) |
 
 ---
 
@@ -210,33 +213,3 @@ docker compose up -d --build gateway
 
 ---
 
-## 📁 Proje Klasör Yapısı
-
-```text
-Proxy/
-├── app/
-│   ├── main.py              # FastAPI uygulaması, /_waf/decide ve inceleme akışı
-│   ├── admin.py             # Yönetim paneli oturum, olay, tehdit, ban ve denetim API'leri
-│   ├── config.py            # Dinamik WAF ayarları (data/config.json)
-│   ├── parser.py            # HTTP (JSON/XML/Form/Multipart) ve WebSocket mesaj ayrıştırıcı
-│   ├── payload_features.py  # 5 katmanlı kod çözücü ve 80+ yapısal/istatistiksel özellik çıkarıcı
-│   ├── model.py             # RF + ExtraTrees + GradBoost topluluk modeli ve çoklu saldırı oylaması
-│   ├── rules.py             # Kural tabanlı tespitler (SSRF, LDAPi, Prototype Pollution, CRLF)
-│   ├── engine.py            # Model + kural sonuçlarını birleştirme ve konum/span bulucu
-│   ├── batcher.py           # Asenkron mikro-batching ve 50.000 elemanlık LRU tahmin önbelleği
-│   ├── logstore.py          # SQLite WAL olay/ban veritabanı ve bellek içi ban/valid önbelleği
-│   ├── ratelimit.py         # Token Bucket hız sınırlayıcı
-│   ├── proxy.py             # İstemci IP çözümleme ve doğrudan Python proxy yardımcıları
-│   ├── labels.py            # Saldırı etiketi sabitleri
-│   └── static/              # Çift dilli (TR/EN) SOC yönetim paneli (HTML, CSS, JS)
-├── gateway/
-│   ├── Dockerfile           # OpenResty (Nginx + Lua) ağ geçidi imajı
-│   ├── nginx.conf.template  # Nginx ters proxy ve WebSocket yönlendirme şablonu
-│   ├── waf.lua              # HTTP isteklerini /_waf/decide üzerinden denetleyen Lua modülü
-│   └── ws.lua               # Canlı WebSocket frame'lerini denetleyen çift yönlü Lua köprüsü
-├── data/                    # Kalıcı WAF yapılandırması (config.json) ve SQLite veritabanı
-├── Dockerfile               # MIRAS WAF (Python / FastAPI) konteyner tanımı
-├── docker-compose.yml       # Çoklu servis orkestrasyonu (waf + gateway)
-├── requirements.txt         # Python bağımlılıkları
-└── run.py                   # Uvicorn sunucu başlatıcı
-```

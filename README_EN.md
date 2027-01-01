@@ -22,22 +22,25 @@ Traditional WAFs rely solely on static signatures and regular expressions, makin
 
 ## 🖼️ Screenshots
 
-> Place your project screenshots inside `docs/screenshots/` using the placeholders below.
-
 ### 1. Secure Sign-In & Security Overview (SOC Dashboard)
-| Secure Sign-In Screen | Security Overview (Dashboard) |
+| Secure Sign-In Screen | Security Overview & Live Telemetry |
 | :---: | :---: |
-| ![Sign-In Screen](docs/screenshots/login.png) | ![Security Overview](docs/screenshots/dashboard.png) |
+| ![Secure Sign-In Screen](assets/login_page.png) | ![Security Overview](assets/dashboard.png) |
 
-### 2. Live Threat Graph & IP Inspector / Ban Panel
-| Interactive Threat Graph | IP Attack Inspector & Ban Controls |
-| :---: | :---: |
-| ![Threat Graph](docs/screenshots/threat-graph.png) | ![IP Inspector](docs/screenshots/ip-inspector.png) |
-
-### 3. Request Inspection, Audit Logs & WAF Configuration
-| Request Detail with Payload Highlighting | Audit Logs (IP Ban History) | WAF Configuration |
+### 2. Request Inspection, All Requests & Investigation List
+| Event Analysis with Payload Highlighting | All Requests & Multi-Attack Detection | Investigation List (Starred Events) |
 | :---: | :---: | :---: |
-| ![Request Detail](docs/screenshots/request-detail.png) | ![Audit Logs](docs/screenshots/audit-logs.png) | ![WAF Configuration](docs/screenshots/configuration.png) |
+| ![Event Analysis](assets/dashboard2.png) | ![All Requests](assets/all_request_panel.png) | ![Investigation List](assets/analyze_panel.png) |
+
+### 3. Live Threat Graph & Audit Logs (IP Ban Management)
+| Interactive Threat Graph & Source Inspector / Ban Panel | Audit Logs & IP Reputation History |
+| :---: | :---: |
+| ![Threat Monitoring and IP Ban](assets/Thread_inspect.png) | ![Audit Logs](assets/audit_logs.png) |
+
+### 4. WAF Configuration & Policy Management
+| General Policy & Protected Application | Inspection Scope & Blocking Labels | Header Policies, DoS & Automatic IP Ban |
+| :---: | :---: | :---: |
+| ![WAF Configuration 1](assets/settings_1.png) | ![WAF Configuration 2](assets/settings_2.png) | ![WAF Configuration 3](assets/settings_3.png) |
 
 ---
 
@@ -235,6 +238,7 @@ Proxy/
 │   ├── nginx.conf.template  # Nginx reverse proxy & WebSocket routing template
 │   ├── waf.lua              # Lua access handler querying /_waf/decide for HTTP requests
 │   └── ws.lua               # Bidirectional Lua WebSocket bridge inspecting live frames
+├── assets/                  # SOC admin console screenshots
 ├── data/                    # Persisted WAF settings (config.json) and SQLite database
 ├── Dockerfile               # MIRAS WAF (Python / FastAPI) container definition
 ├── docker-compose.yml       # Multi-container orchestration (waf + gateway)
