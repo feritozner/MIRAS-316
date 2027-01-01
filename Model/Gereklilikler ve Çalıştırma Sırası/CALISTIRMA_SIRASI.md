@@ -60,9 +60,9 @@ flowchart TD
 ## 2. Adım Adım Çalıştırma Sırası
 
 > [!NOTE]
-> Tüm komutlar `Model Create` klasörü içinden çalıştırılmalıdır:
+> Tüm komutlar proje kök dizinindeki `Model` klasörü içinden çalıştırılmalıdır:
 > ```powershell
-> cd "C:\Users\Asus\Desktop\project_final_codes\MIRAS\Miras vNLP\Complete Dataset\Model Create"
+> cd Model
 > ```
 
 ### Adım 0 — Ön Hazırlık *(İsteğe Bağlı)*

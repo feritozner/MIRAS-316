@@ -6,7 +6,7 @@
 
 **Next-Generation Web Application Firewall (WAF) Powered by an Ensemble ML Engine & Deterministic Rules**
 
-[**🇹🇷 Türkçe**](README.md) · [**🇬🇧 English**](README_EN.md)
+[**🇹🇷 Türkçe**](README.md) · [**🇬🇧 English**](README_EN.md) · [**📄 License: PolyForm Noncommercial 1.0.0**](LICENSE)
 
 </div>
 
@@ -107,7 +107,7 @@ MIRAS processes every request in **4 stages**:
 - **Docker** and **Docker Compose**
 
 ### 1. Configure Environment Variables (`.env`)
-Create or edit the `.env` file in the project root directory:
+Copy `.env.example` to `.env` in the project root directory and update the values (or create a new `.env` file):
 
 ```env
 WAF_ADMIN_USER=admin
@@ -245,3 +245,15 @@ Proxy/
 ├── requirements.txt         # Python dependencies
 └── run.py                   # Uvicorn server entrypoint
 ```
+
+---
+
+## 📄 License & Third-Party Notices
+
+Copyright © 2026-2027 **Ferit Özner** and **Efe Topçu**.
+
+The original source code (`app/`, `gateway/`, `Model/*.py`), SOC web console (`app/static/`), author-created synthetic data generators and synthetic datasets (`Model/CSV/Sentetik/`), and trained model artifacts (`*.joblib`) of MIRAS are licensed under the [**PolyForm Noncommercial License 1.0.0**](LICENSE) (`PolyForm-Noncommercial-1.0.0`):
+
+- **Permitted Uses:** Free to use, study, modify, and redistribute for noncommercial purposes—including personal study, academic research, education, charitable organizations, and public-interest testing.
+- **Restrictions:** Selling the software, offering it as a commercial product or hosted/managed service (SaaS / Managed WAF), or using it in commercial business operations is **strictly prohibited** without a separate commercial license from the copyright holders.
+- **Third-Party Datasets & Open-Source Attributions:** Third-party benchmark and raw payload datasets under `Model/CSV/` and `Model/WEKA/` (*CSIC 2010 HTTP Dataset*, *HttpParamsDataset*, *PayloadsAllTheThings*, *SecLists*, *FuzzDB*) are **excluded** from the PolyForm Noncommercial License claim and remain governed by their respective upstream licenses and citation terms. See [**THIRD_PARTY_NOTICES.md**](THIRD_PARTY_NOTICES.md) for full dataset citations and open-source dependency notices.

@@ -5,7 +5,7 @@
 
 **Makine Öğrenmesi Topluluğu ve Kural Motoru Destekli Yeni Nesil Web Uygulama Güvenlik Duvarı (WAF)**
 
-[**🇹🇷 Türkçe**](README.md) · [**🇬🇧 English**](README_EN.md)
+[**🇹🇷 Türkçe**](README.md) · [**🇬🇧 English**](README_EN.md) · [**📄 Lisans: PolyForm Noncommercial 1.0.0**](LICENSE)
 
 </div>
 
@@ -106,7 +106,7 @@ MIRAS bir isteği **4 aşamada** işler:
 - **Docker** ve **Docker Compose**
 
 ### 1. Ortam Değişkenlerini (`.env`) Ayarlayın
-Proje kök dizininde bir `.env` dosyası oluşturun (veya mevcut dosyayı düzenleyin):
+Proje kök dizinindeki `.env.example` dosyasını `.env` olarak kopyalayıp değerleri düzenleyin (veya sıfırdan `.env` oluşturun):
 
 ```env
 WAF_ADMIN_USER=admin
@@ -212,4 +212,15 @@ docker compose up -d --build gateway
 > **Not:** `gateway` zaten `X-Forwarded-Proto $scheme` başlığını ilettiği için, HTTPS üzerinden giriş yapıldığında yönetim paneli oturum çerezi (`waf_session`) otomatik olarak `Secure` bayrağıyla oluşturulur.
 
 ---
+
+## 📄 Lisans ve Üçüncü Taraf Bildirimleri
+
+Telif Hakkı © 2026-2027 **Ferit Özner** ve **Efe Topçu**.
+
+MIRAS yazılımının kaynak kodları (`app/`, `gateway/`, `Model/*.py`), SOC yönetim arayüzü (`app/static/`), yazarlar tarafından geliştirilen sentetik veri üreteçleri (`Model/CSV/Sentetik/`) ve eğitilmiş model ağırlıkları (`*.joblib`), [**PolyForm Noncommercial License 1.0.0**](LICENSE) (`PolyForm-Noncommercial-1.0.0`) kapsamında lisanslanmıştır:
+
+- **İzin Verilen Kullanımlar:** Kişisel kullanım, akademik çalışma, eğitim, bilimsel araştırma, kâr amacı gütmeyen kuruluşlar ve kamu yararına test/deney amaçlı ticari olmayan kullanımlar serbesttir.
+- **Kısıtlamalar:** Yazılımın satılması, ticari bir ürün veya ücretli hizmet (SaaS / Managed WAF vb.) olarak sunulması ya da ticari işletme faaliyetlerinde kullanılması **yasaktır**. Ticari kullanım izinleri için telif hakkı sahipleriyle iletişime geçilmelidir.
+- **Üçüncü Taraf Veri Setleri ve Açık Kaynak Bileşenler:** `Model/CSV/` ve `Model/WEKA/` dizinlerinde araştırma ve tekrarlanabilirlik amacıyla yer alan dış kaynaklı ham veri setleri (*CSIC 2010 HTTP Dataset*, *HttpParamsDataset*, *PayloadsAllTheThings*, *SecLists*, *FuzzDB*) yazarların telif iddiası kapsamında **değildir** ve kendi orijinal lisanslarına/atıf koşullarına tabidir. Ayrıntılı kaynak, atıf ve açık kaynak kütüphane listesi için [**THIRD_PARTY_NOTICES.md**](THIRD_PARTY_NOTICES.md) dosyasına bakınız.
+
 

@@ -1,0 +1,32 @@
+# Ortam değişkenleri ve gizli anahtarlar (.env.example takip edilir)
+.env
+.env.*
+!.env.example
+
+# SSL / TLS özel anahtarları ve sertifikalar
+gateway/certs/*.pem
+gateway/certs/*.key
+gateway/certs/*.crt
+
+# Çalışma zamanı veritabanı ve yerel yapılandırma
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/config.json
+
+# Python önbellek ve sanal ortamlar
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Yedek veri seti kopyaları
+Model/CSV/Ham datasetler - yedek/
+
+# IDE ve işletim sistemi dosyaları
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
